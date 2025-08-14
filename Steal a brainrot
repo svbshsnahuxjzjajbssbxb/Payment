@@ -1,0 +1,146 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- 🕒 Expiry Setup (7 days from creation date)
+local creationDate = os.time({year=2025, month=8, day=14}) -- CHANGE this date to release day
+local expireAfterDays = 7
+local expiryDate = creationDate + (expireAfterDays * 24 * 60 * 60)
+
+if os.time() > expiryDate then
+    local expiredGui = Instance.new("ScreenGui")
+    expiredGui.IgnoreGuiInset = true
+    expiredGui.ResetOnSpawn = false
+    expiredGui.Parent = playerGui
+
+    local msg = Instance.new("TextLabel")
+    msg.Size = UDim2.new(1, 0, 1, 0)
+    msg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    msg.TextColor3 = Color3.fromRGB(255, 0, 0)
+    msg.Font = Enum.Font.GothamBold
+    msg.TextSize = 30
+    msg.TextWrapped = true
+    msg.Text = "❌ This Nexo script has expired.\nPlease get the updated version."
+    msg.Parent = expiredGui
+    return
+end
+
+-- Main GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "Nexo script get any brainrot"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 240)
+frame.Position = UDim2.new(0.5, -150, 0.5, -120)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+title.Text = "nexo script get any brainrot"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.Parent = frame
+
+local brainrotInput = Instance.new("TextBox")
+brainrotInput.PlaceholderText = "get any brainrot"
+brainrotInput.Size = UDim2.new(0.8, 0, 0, 30)
+brainrotInput.Position = UDim2.new(0.1, 0, 0.35, 0)
+brainrotInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+brainrotInput.TextColor3 = Color3.new(1, 1, 1)
+brainrotInput.Font = Enum.Font.Gotham
+brainrotInput.TextSize = 14
+brainrotInput.ClearTextOnFocus = false
+brainrotInput.Parent = frame
+
+local mutationInput = Instance.new("TextBox")
+mutationInput.PlaceholderText = "get Mutations"
+mutationInput.Size = UDim2.new(0.8, 0, 0, 30)
+mutationInput.Position = UDim2.new(0.1, 0, 0.55, 0)
+mutationInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mutationInput.TextColor3 = Color3.new(1, 1, 1)
+mutationInput.Font = Enum.Font.Gotham
+mutationInput.TextSize = 14
+mutationInput.ClearTextOnFocus = false
+mutationInput.Parent = frame
+
+local spawnButton = Instance.new("TextButton")
+spawnButton.Text = "spawn"
+spawnButton.Size = UDim2.new(0.8, 0, 0, 35)
+spawnButton.Position = UDim2.new(0.1, 0, 0.75, 0)
+spawnButton.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+spawnButton.TextColor3 = Color3.new(1, 1, 1)
+spawnButton.Font = Enum.Font.GothamBold
+spawnButton.TextSize = 14
+spawnButton.Parent = frame
+
+-- Loading Screen Function
+local function showLoadingScreen()
+	local loadingGui = Instance.new("ScreenGui")
+	loadingGui.Name = "LoadingScreen"
+	loadingGui.ResetOnSpawn = false
+	loadingGui.IgnoreGuiInset = true
+	loadingGui.Parent = playerGui
+
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.new(1, 0, 1, 0)
+	bg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	bg.Parent = loadingGui
+
+	local titleLabel = Instance.new("TextLabel")
+	titleLabel.Size = UDim2.new(1, 0, 0, 60)
+	titleLabel.Position = UDim2.new(0, 0, 0, 50)
+	titleLabel.BackgroundTransparency = 1
+	titleLabel.Text = "Nexo script"
+	titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	titleLabel.Font = Enum.Font.GothamBold
+	titleLabel.TextSize = 40
+	titleLabel.Parent = bg
+
+	local progressBarBG = Instance.new("Frame")
+	progressBarBG.Size = UDim2.new(0.8, 0, 0, 30)
+	progressBarBG.Position = UDim2.new(0.1, 0, 0.6, 0)
+	progressBarBG.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+	progressBarBG.BorderSizePixel = 0
+	progressBarBG.Parent = bg
+
+	local progressBar = Instance.new("Frame")
+	progressBar.Size = UDim2.new(0, 0, 1, 0)
+	progressBar.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+	progressBar.BorderSizePixel = 0
+	progressBar.Parent = progressBarBG
+
+	local percentageText = Instance.new("TextLabel")
+	percentageText.Size = UDim2.new(1, 0, 0, 30)
+	percentageText.BackgroundTransparency = 1
+	percentageText.Text = "0%"
+	percentageText.TextColor3 = Color3.fromRGB(255, 255, 255)
+	percentageText.Font = Enum.Font.GothamBold
+	percentageText.TextSize = 18
+	percentageText.Parent = progressBarBG
+
+	for i = 0, 100 do
+		progressBar.Size = UDim2.new(i/100, 0, 1, 0)
+		percentageText.Text = i .. "%"
+		wait(600 / 100) -- 10 minutes total
+	end
+
+	-- After loading, run script
+	-- loadstring(game:HttpGet("YOUR_SCRIPT_URL"))()
+end
+
+spawnButton.MouseButton1Click:Connect(function()
+	local brainrot = brainrotInput.Text
+	local mutation = mutationInput.Text
+	print("Spawn requested:", brainrot, mutation)
+	showLoadingScreen()
+end)
